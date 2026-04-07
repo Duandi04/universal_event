@@ -52,12 +52,19 @@
                             </div>
                         </div>
 
-                        <!-- Dynamic Overlays -->
-                        <div x-show="bg" class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-                            <!-- Name -->
-                            <div class="absolute text-center font-bold border border-dashed border-blue-500/30" 
-                                :style="'top: ' + (layout.name_y/210*100) + '%; left: ' + (layout.name_x/297*100) + '%; width: 100%; color: ' + (layout.name_color || '#000') + '; font-size: ' + ((layout.name_size || 36)/2.5) + 'px; transform: translateX(-50%);'">
-                                NAMA PESERTA LENGKAP
+                        <!-- The A4 Sheet Canvas -->
+                        <div class="relative bg-white shadow-2xl shadow-slate-900/10 border border-slate-100 overflow-hidden w-full max-w-[842px] transition-all duration-500"
+                             :style="`aspect-ratio: 1.414 / 1; border-radius: 4px;`" id="preview-container">
+                            
+                            <!-- Background Image -->
+                            <img :src="config.bg_image" x-show="config.bg_image" class="absolute inset-0 w-full h-full object-cover">
+                            
+                            <!-- Sample Content -->
+                            <!-- Name Field -->
+                            <div class="absolute cursor-move select-none animate-pulse-slow"
+                                 :style="`left: ${config.name_pos_x}%; top: ${config.name_pos_y}%; color: ${config.name_color}; font-size: ${config.name_font_size}px; transform: translate(-50%, -50%); font-weight: 800; text-shadow: 0 0 10px rgba(255,255,255,0.5);`"
+                                 @mousedown="startDrag($event, 'name')">
+                                Johnathan Doe, M.Kom
                             </div>
 
                             <!-- Number Field -->
