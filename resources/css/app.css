@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        @apply bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-xl;
+    }
+    .glass-dark {
+        @apply bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl;
+    }
+    .card-premium {
+        @apply bg-white rounded-[2.5rem] border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-500 overflow-hidden;
+    }
+    .btn-premium {
+        @apply px-6 py-3.5 rounded-2xl font-bold transition-all duration-300 transform hover:-translate-y-1 active:scale-95 shadow-lg flex items-center justify-center gap-2 text-sm tracking-wide uppercase;
+    }
+    .btn-indigo {
+        @apply bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-600/20 hover:shadow-indigo-600/40;
+    }
+    .text-gradient {
+        @apply bg-gradient-to-br from-indigo-600 to-violet-700 bg-clip-text text-transparent font-black;
+    }
+}
+
+@layer utilities {
+    .shadow-premium {
+        box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.05), 0 20px 25px -5px rgba(15, 23, 42, 0.02);
+    }
+    .shadow-premium-hover {
+        box-shadow: 0 20px 50px -12px rgba(79, 70, 229, 0.1), 0 10px 15px -3px rgba(15, 23, 42, 0.05);
+    }
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
