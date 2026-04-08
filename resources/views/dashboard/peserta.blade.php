@@ -1,228 +1,159 @@
-<x-app-layout>
+<x-dashboard-layout>
     <x-slot name="header">
-        <h2 class="text-3xl font-black text-slate-800 tracking-tight">
-            Student <span class="text-indigo-600">Portal</span>
-        </h2>
+        <div>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight leading-none">Portal <span class="text-indigo-600">Mahasiswa</span></h1>
+            <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mt-2">Pemantauan kegiatan, absensi, dan koleksi prestasi digital</p>
+        </div>
     </x-slot>
 
     <div class="space-y-12 animate-fade-in-up">
-        <!-- Modern Welcome Banner -->
-        <div class="relative group">
-            <div class="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-[3rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-            <div class="relative bg-slate-900 rounded-[2.5rem] p-10 md:p-16 overflow-hidden border border-white/5 shadow-2xl shadow-indigo-900/40">
-                <div class="absolute -right-24 -top-24 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none transition-transform duration-1000 group-hover:scale-125"></div>
-                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-violet-600/10 rounded-full blur-3xl pointer-events-none transition-transform duration-1000 group-hover:scale-110"></div>
-                
-                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
-                    <div class="text-center md:text-left max-w-xl">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-indigo-300 text-xs font-black uppercase tracking-widest mb-6">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Welcome Back, Student
-                        </div>
-                        <h1 class="text-4xl md:text-6xl font-black text-white mb-4 tracking-tighter leading-none">
-                            Hello, <span class="text-indigo-400">{{ explode(' ', Auth::user()->name)[0] }}</span>!
-                        </h1>
-                        <p class="text-slate-400 text-lg md:text-xl font-medium mb-8 leading-relaxed">
-                            Discover new skills, earn prestigious certifications, and build a world-class portfolio today.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-4 justify-center md:justify-start">
-                            <a href="{{ route('public.events.index') }}" target="_blank" class="px-8 py-4 bg-white text-slate-900 hover:bg-slate-50 rounded-2xl font-black transition-all duration-300 shadow-xl shadow-white/10 flex items-center gap-3 uppercase tracking-widest text-xs group/btn">
-                                <svg class="w-5 h-5 text-indigo-600 group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                                Browse Global Events
-                            </a>
-                            <button class="px-8 py-4 bg-transparent text-white border border-white/20 hover:bg-white/10 rounded-2xl font-black transition-all duration-300 uppercase tracking-widest text-xs">
-                                View Portfolio
-                            </button>
-                        </div>
+        <!-- Welcome Banner Segment -->
+        <div class="relative overflow-hidden bg-slate-900 rounded-[3rem] p-12 group shadow-2xl shadow-indigo-900/40 border border-white/5">
+            <div class="absolute -right-24 -top-24 w-96 h-96 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-1000"></div>
+            <div class="absolute -left-24 -bottom-24 w-72 h-72 bg-violet-600/20 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-1000"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-10">
+                <div class="max-w-2xl text-left">
+                    <span class="inline-flex px-4 py-1.5 bg-indigo-500/20 text-indigo-300 text-[10px] font-black uppercase tracking-[0.3em] rounded-full mb-8 border border-indigo-500/30">Status: Mahasiswa Aktif</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter leading-none">Selamat Datang Kembali,<br/><span class="text-indigo-400">{{ Auth::user()->name }}</span></h2>
+                    <p class="text-slate-400 text-lg font-medium leading-relaxed mb-10 max-w-lg">Sertifikat digital Anda untuk event <span class="text-white font-bold italic">"Universal Career Expo"</span> kini telah tersedia di dashboard prestasi.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="{{ route('public.events.index') }}" class="btn-premium bg-white text-slate-900 hover:bg-indigo-50 h-16 px-10 border-none">
+                            Jelajahi Kegiatan
+                        </a>
+                        <button class="btn-premium bg-white/10 text-white backdrop-blur-md hover:bg-white/20 h-16 px-10 border border-white/10">
+                            Unduh Rangkuman SKPI
+                        </button>
                     </div>
-                    
-                    <!-- Stats Area inside Banner -->
-                    <div class="grid grid-cols-2 gap-6 w-full md:w-auto shrink-0">
-                        <div class="bg-white/5 border border-white/10 rounded-[2.5rem] p-8 text-center backdrop-blur-md shadow-inner group/stat hover:bg-white/10 transition-all duration-500">
-                            <p class="text-[0.6rem] font-black text-indigo-400 uppercase tracking-[0.3em] mb-2">Registered</p>
-                            <p class="text-6xl font-black text-white tracking-tighter group-hover/stat:scale-110 transition-transform duration-500">{{ $registeredEvents }}</p>
-                        </div>
-                        <div class="bg-indigo-600/20 border border-indigo-400/30 rounded-[2.5rem] p-8 text-center backdrop-blur-md shadow-xl shadow-indigo-600/20 group/stat hover:bg-indigo-600/30 transition-all duration-500">
-                            <p class="text-[0.6rem] font-black text-indigo-300 uppercase tracking-[0.3em] mb-2">Earned</p>
-                            <p class="text-6xl font-black text-white tracking-tighter group-hover/stat:scale-110 transition-transform duration-500">{{ count($myCertificates) }}</p>
-                        </div>
+                </div>
+                <div class="shrink-0">
+                    <div class="w-48 h-48 rounded-[3rem] bg-indigo-600 flex items-center justify-center text-white shadow-3xl shadow-indigo-600/50 relative group/icon">
+                        <svg class="w-24 h-24 group-hover:scale-110 transition-transform duration-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0012 18.75c-1.03 0-1.9-.4-2.593-.91l-.548-.547z"></path></svg>
+                        <div class="absolute -inset-4 bg-indigo-600/20 rounded-[4rem] blur-2xl -z-10 group-hover/icon:scale-150 transition-transform duration-700"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Tabbed Interface Section -->
-        <div x-data="{ tab: 'upcoming' }" class="space-y-8">
-            <!-- Premium Tab Control -->
-            <div class="flex items-center gap-1 p-1 bg-slate-200/50 rounded-2xl w-full max-w-sm mx-auto md:mx-0 shadow-inner">
-                <button @click="tab = 'upcoming'" 
-                        :class="tab === 'upcoming' ? 'bg-white text-indigo-600 shadow-xl shadow-indigo-600/5 translate-y-[-2px]' : 'text-slate-500 hover:text-slate-800'"
-                        class="flex-1 py-3.5 text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-500 transform">
-                    Active Tracks
-                </button>
-                <button @click="tab = 'certificates'" 
-                        :class="tab === 'certificates' ? 'bg-white text-indigo-600 shadow-xl shadow-indigo-600/5 translate-y-[-2px]' : 'text-slate-500 hover:text-slate-800'"
-                        class="flex-1 py-3.5 text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-500 transform">
-                    Digital Badges
-                </button>
-            </div>
-
-            <!-- Content Area for Active Tracks -->
-            <div x-show="tab === 'upcoming'" 
-                 x-transition:enter="transition ease-out duration-500" 
-                 x-transition:enter-start="opacity-0 translate-y-10" 
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 class="card-premium border-none shadow-indigo-900/5 p-4">
-                
-                <div class="p-8 pb-4 flex items-center justify-between border-b border-slate-50 mb-6">
-                    <div>
-                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Active Registrations</h3>
-                        <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-widest mt-0.5 leading-none">Track your journey across registered events</p>
+        <!-- Student Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card-premium p-8 bg-white border-none shadow-indigo-900/5 hover:shadow-indigo-500/10 transition-all duration-500">
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 leading-none">Event Diikuti</p>
+                <div class="flex items-end justify-between">
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">{{ $registrations->count() }}</h3>
+                    <div class="text-emerald-500 flex items-center text-[10px] font-black uppercase tracking-widest leading-none">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        Aktif
                     </div>
                 </div>
-                
-                <div class="overflow-x-auto p-4">
-                    @if($myRegistrations->isEmpty())
-                        <div class="p-20 text-center">
-                            <div class="w-24 h-24 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex items-center justify-center mx-auto mb-6">
-                                <svg class="w-12 h-12 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                            </div>
-                            <p class="text-slate-400 font-bold mb-4">No active tracks found.</p>
-                            <a href="{{ route('public.events.index') }}" class="text-indigo-600 font-black text-xs uppercase tracking-widest border-b-2 border-indigo-100 pb-1">Start Discovering &rarr;</a>
-                        </div>
-                    @else
-                        <table class="w-full text-sm text-left text-slate-600">
-                            <thead class="text-[0.65rem] text-slate-400 uppercase tracking-[0.25em] font-black border-b border-slate-50">
-                                <tr>
-                                    <th class="px-6 py-5">Event Detail</th>
-                                    <th class="px-6 py-5">Timeline</th>
-                                    <th class="px-6 py-5 text-center">Status</th>
-                                    <th class="px-6 py-5 text-center">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-50">
-                                @foreach($myRegistrations as $reg)
-                                    <tr class="group hover:bg-slate-50/50 transition-all duration-300">
-                                        <td class="px-6 py-6">
-                                            <div class="flex items-center gap-5">
-                                                <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100/50 flex flex-col items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500 shadow-sm">
-                                                    <span class="text-xs font-black">{{ \Carbon\Carbon::parse($reg->event->detail->start_date)->format('M') }}</span>
-                                                    <span class="text-base font-black leading-none">{{ \Carbon\Carbon::parse($reg->event->detail->start_date)->format('d') }}</span>
-                                                </div>
-                                                <div>
-                                                    <p class="font-black text-slate-900 group-hover:text-indigo-600 transition-colors">{{ $reg->event->title }}</p>
-                                                    <p class="text-[0.65rem] font-bold text-slate-400 font-mono mt-1">Ticket #{{ $reg->registration_number }}</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-6">
-                                            <p class="font-black text-slate-600">{{ \Carbon\Carbon::parse($reg->event->detail->start_date)->translatedFormat('d F Y') }}</p>
-                                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Starting at 09:00 AM</p>
-                                        </td>
-                                        <td class="px-6 py-6 text-center">
-                                            @if($reg->status == 'CONFIRMED')
-                                                <span class="px-4 py-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-black uppercase tracking-widest rounded-full border border-emerald-100 shadow-sm">Terkonfirmasi</span>
-                                            @elseif($reg->status == 'PENDING')
-                                                <span class="px-4 py-1.5 bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-widest rounded-full border border-amber-100 shadow-sm">Menunggu</span>
-                                            @else
-                                                <span class="px-4 py-1.5 bg-slate-100 text-slate-500 text-[10px] font-black uppercase tracking-widest rounded-full border border-slate-200">Dibatalkan</span>
-                                            @endif
-                                        </td>
-                                        <td class="px-6 py-6 text-center">
-                                            @if($reg->status != 'CANCELLED' && $reg->event->status != 'COMPLETED')
-                                                <form action="{{ route('registrations.cancel', $reg->id) }}" method="POST" onsubmit="return confirm('Anda yakin ingin membatalkan pendaftaran ini?');">
-                                                    @csrf
-                                                    <button type="submit" class="px-4 py-2 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white rounded-xl text-[10px] font-black uppercase tracking-widest border border-rose-100 hover:border-rose-600 transition-all shadow-sm">
-                                                        Batal
-                                                    </button>
-                                                </form>
-                                            @else
-                                                <span class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center mx-auto text-slate-300">
-                                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                                                </span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    @endif
+            </div>
+            
+            <div class="card-premium p-8 bg-white border-none shadow-indigo-900/5 hover:shadow-indigo-500/10 transition-all duration-500">
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 leading-none">Koleksi Sertifikat</p>
+                <div class="flex items-end justify-between">
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">{{ $certificates->count() }}</h3>
+                    <div class="text-indigo-500 flex items-center text-[10px] font-black uppercase tracking-widest leading-none">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Sah
+                    </div>
                 </div>
             </div>
 
-            <!-- Content Area for Digital Badges (Certificates) -->
-            <div x-show="tab === 'certificates'" 
-                 style="display: none;"
-                 x-transition:enter="transition ease-out duration-500" 
-                 x-transition:enter-start="opacity-0 translate-y-10" 
-                 x-transition:enter-end="opacity-100 translate-y-0"
-                 class="space-y-10">
-                
-                <div class="flex items-center justify-between px-4">
+            <div class="card-premium p-8 bg-white border-none shadow-indigo-900/5 hover:shadow-indigo-500/10 transition-all duration-500">
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 leading-none">Poin SKPI</p>
+                <div class="flex items-end justify-between">
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">120</h3>
+                    <div class="text-slate-300 text-[10px] font-black uppercase tracking-widest leading-none italic">Target: 250</div>
+                </div>
+            </div>
+
+            <div class="card-premium p-8 bg-white border-none shadow-indigo-900/5 hover:shadow-indigo-500/10 transition-all duration-500">
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 leading-none">Kelengkapan Profil</p>
+                <div class="flex items-end justify-between">
+                    <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">85<span class="text-lg">%</span></h3>
+                    <div class="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 w-[85%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Registry & Active Tracks -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Digital Badges / Certificates -->
+            <div class="lg:col-span-8 space-y-8">
+                <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-black text-2xl text-slate-800 tracking-tight">Verified Certifications</h3>
-                        <p class="text-xs font-black text-slate-400 uppercase tracking-[0.25em] mt-1">Showcase your verified achievements to the world</p>
+                        <h4 class="text-2xl font-black text-slate-800 tracking-tight leading-none">Sertifikat Digital</h4>
+                        <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mt-2 leading-none">Registri aset prestasi yang telah terverifikasi</p>
                     </div>
                 </div>
 
-                @if(count($myCertificates) == 0)
-                    <div class="card-premium border-none shadow-indigo-900/5 p-20 text-center">
-                        <div class="w-24 h-24 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex items-center justify-center mx-auto mb-6">
-                            <svg class="w-12 h-12 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                        </div>
-                        <p class="text-slate-400 font-bold">No certifications awarded yet.</p>
-                        <p class="text-xs font-medium text-slate-400 mt-2">Attend your registered events and check-in to earn certificates.</p>
-                    </div>
-                @else
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                        @foreach($myCertificates as $cert)
-                            <div class="card-premium group border-none shadow-indigo-900/5 hover:-translate-y-2">
-                                <!-- Certificate Graphic Header -->
-                                <div class="h-44 bg-slate-900 flex items-center justify-center p-8 relative overflow-hidden">
-                                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-700 opacity-80 backdrop-blur-3xl group-hover:opacity-100 transition-opacity duration-500"></div>
-                                    <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-white/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-1000"></div>
-                                    <div class="absolute -left-16 -top-16 w-32 h-32 bg-indigo-400/30 rounded-full blur-2xl"></div>
-                                    
-                                    <div class="relative z-10 text-center">
-                                        <div class="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-white border border-white/20 mx-auto mb-4 group-hover:rotate-12 transition-transform duration-500">
-                                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
-                                        </div>
-                                        <p class="text-xs font-black text-white/70 uppercase tracking-[0.4em] mb-1 leading-none shadow-sm">Certification</p>
-                                        <p class="text-[0.6rem] font-bold text-white/50 uppercase tracking-widest leading-none">University Verified</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @forelse($certificates as $cert)
+                        <div class="card-premium group p-8 bg-white border-none shadow-indigo-900/5 hover:shadow-indigo-500/15 transition-all duration-700 relative overflow-hidden h-64 flex flex-col justify-between">
+                            <div class="absolute -right-16 -top-16 w-48 h-48 bg-indigo-50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-600/20 group-hover:rotate-12 transition-transform duration-500">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
                                     </div>
+                                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 italic">No: #{{ substr($cert->verification_code, 0, 8) }}</span>
                                 </div>
-                                <div class="p-8">
-                                    <div class="mb-6">
-                                        <h4 class="font-black text-lg text-slate-800 leading-tight mb-2 group-hover:text-indigo-600 transition-colors">{{ $cert->event->title }}</h4>
-                                        <div class="flex items-center gap-2">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                            <p class="text-xs font-black text-slate-400 uppercase tracking-widest">{{ \Carbon\Carbon::parse($cert->issued_at)->translatedFormat('d F Y') }}</p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="flex items-center justify-between mb-8 pb-6 border-b border-slate-50">
-                                        <div>
-                                            <p class="text-[0.6rem] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Code</p>
-                                            <p class="text-xs font-black text-slate-800 font-mono">{{ explode('/', $cert->certificate_number)[4] ?? 'CERT-IV' }}</p>
-                                        </div>
-                                        <div class="text-right">
-                                            <p class="text-[0.6rem] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Verified By</p>
-                                            <p class="text-[0.65rem] font-black text-indigo-500 uppercase tracking-widest leading-none">SI-MEP UVERS</p>
-                                        </div>
-                                    </div>
+                                <h5 class="text-xl font-black text-slate-800 tracking-tight leading-tight group-hover:text-indigo-600 transition-colors mb-2">{{ $cert->event->title }}</h5>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Diterbitkan pada {{ $cert->created_at->format('d M Y') }}</p>
+                            </div>
+                            <div class="relative z-10 flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="text-[9px] font-black text-emerald-600 uppercase tracking-widest flex items-center leading-none">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"></span> Terverifikasi
+                                </span>
+                                <a href="{{ route('public.verification.show', $cert->verification_code) }}" class="text-[9px] font-black text-indigo-500 hover:text-indigo-700 uppercase tracking-widest leading-none">Unduh PDF &rarr;</a>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-span-full py-20 bg-slate-50/50 rounded-[2.5rem] border-2 border-dashed border-slate-100 flex flex-col items-center justify-center text-center">
+                            <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-slate-200 mb-6 shadow-sm">
+                                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                            </div>
+                            <h5 class="text-lg font-black text-slate-800 mb-2">Tidak Ada Sertifikat Digital</h5>
+                            <p class="text-slate-400 text-xs font-bold uppercase tracking-widest max-w-xs leading-relaxed">Ikuti kegiatan universitas untuk mulai mengumpulkan prestasi digital Anda.</p>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
 
-                                    @if($cert->file_path)
-                                        <a href="{{ Storage::url($cert->file_path) }}" target="_blank" class="w-full h-14 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700 font-black flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 active:scale-95 transition-all uppercase tracking-widest text-xs">
-                                            <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                            View Asset
-                                        </a>
-                                    @endif
+            <!-- Active Registration Status -->
+            <div class="lg:col-span-4 space-y-8">
+                <h4 class="text-2xl font-black text-slate-800 tracking-tight leading-none">Event Terdaftar</h4>
+                <div class="space-y-4">
+                    @forelse($registrations as $reg)
+                        <div class="card-premium p-6 bg-white border-none shadow-indigo-900/5 hover:translate-x-2 transition-all duration-500 flex items-center justify-between group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">{{ $reg->event->category }}</p>
+                                    <h5 class="font-black text-slate-800 text-xs leading-none">{{ Str::limit($reg->event->title, 25) }}</h5>
                                 </div>
                             </div>
-                        @endforeach
+                            <span class="px-3 py-1.5 bg-indigo-50 text-indigo-600 text-[8px] font-black uppercase tracking-widest rounded-lg border border-indigo-100/50 leading-none">Aktif</span>
+                        </div>
+                    @empty
+                        <p class="text-slate-400 text-[10px] font-black uppercase tracking-widest text-center py-10 leading-none">Belum ada pendaftaran aktif</p>
+                    @endforelse
+                </div>
+                
+                <!-- Quick Ad -->
+                <div class="p-8 bg-indigo-600 rounded-[2.5rem] relative overflow-hidden group shadow-2xl shadow-indigo-600/30 border border-white/5">
+                    <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000"></div>
+                    <div class="relative z-10 text-white">
+                        <h5 class="text-xl font-black mb-2 tracking-tight leading-none">Butuh Bantuan?</h5>
+                        <p class="text-indigo-200 text-xs font-bold leading-relaxed mb-6">Akses panduan mahasiswa atau hubungi tim bantuan kemahasiswaan melalui portal pusat bantuan.</p>
+                        <a href="#" class="inline-flex h-10 px-6 bg-white text-indigo-600 rounded-xl items-center justify-center text-[10px] font-black uppercase tracking-widest hover:bg-indigo-50 transition-colors shadow-sm">Buka Tiket</a>
                     </div>
-                @endif
+                </div>
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-dashboard-layout>

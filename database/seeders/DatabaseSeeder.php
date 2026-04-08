@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             MasterDataSeeder::class,
             RolePermissionSeeder::class,
             UserSeeder::class,
+            RoomSeeder::class,
             EventSeeder::class,
         ]);
     }

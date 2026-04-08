@@ -113,86 +113,88 @@
             </div>
 
             <!-- Sidebar / CTA Area -->
-            <div class="space-y-10 animate-fade-in-up" style="animation-delay: 0.3s">
-                <!-- Dynamic CTA Card -->
-                <div class="glass rounded-[2.5rem] p-10 shadow-premium sticky top-28 border-white/40">
-                    <div class="mb-10 text-center lg:text-left">
-                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-4">Investasi Ilmu</span>
-                        <div class="text-5xl font-black text-slate-900 tracking-tighter">
-                            @if($event->detail && $event->detail->cost == 0)
-                                <span class="text-emerald-600 drop-shadow-sm">GRATIS</span>
-                            @else
-                                <span class="text-slate-900 leading-none tracking-tight">Rp {{ number_format($event->detail->cost ?? 0, 0, ',', '.') }}</span>
-                            @endif
+            <div class="lg:col-span-1">
+                <div class="space-y-8 sticky top-28">
+                    <!-- Dynamic CTA Card -->
+                    <div class="bg-white rounded-[2.5rem] p-10 shadow-premium border border-slate-100">
+                        <div class="mb-10 text-center lg:text-left">
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-4">Investasi Ilmu</span>
+                            <div class="text-5xl font-black text-slate-900 tracking-tighter">
+                                @if($event->detail && $event->detail->cost == 0)
+                                    <span class="text-emerald-600 drop-shadow-sm">GRATIS</span>
+                                @else
+                                    <span class="text-slate-900 leading-none tracking-tight">Rp {{ number_format($event->detail->cost ?? 0, 0, ',', '.') }}</span>
+                                @endif
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- CTA Buttons -->
-                    <div class="space-y-4">
-                        @auth
-                            @if($event->status == 'PUBLISHED')
-                                <form action="{{ route('registrations.register', $event->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="w-full btn-premium bg-gradient-to-br from-primary-600 to-indigo-700 text-white text-lg py-6 shadow-xl shadow-primary-600/30">
-                                        Daftar Sekarang
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        <!-- CTA Buttons -->
+                        <div class="space-y-4">
+                            @auth
+                                @if($event->status == 'PUBLISHED')
+                                    <form action="{{ route('registrations.register', $event->id) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="w-full btn-premium bg-indigo-600 text-white text-lg py-6 shadow-xl shadow-indigo-600/30 hover:bg-indigo-700">
+                                            Daftar Sekarang
+                                            <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                                        </button>
+                                    </form>
+                                @else
+                                    <button disabled class="w-full py-6 rounded-[2rem] bg-slate-50 text-slate-400 font-black uppercase tracking-widest cursor-not-allowed border-2 border-dashed border-slate-200">
+                                        Pendaftaran Ditutup
                                     </button>
-                                </form>
+                                @endif
                             @else
-                                <button disabled class="w-full py-6 rounded-[2rem] bg-slate-100 text-slate-400 font-black uppercase tracking-widest cursor-not-allowed border-2 border-dashed border-slate-200">
-                                    Pendaftaran Ditutup
-                                </button>
-                            @endif
-                        @else
-                            <a href="{{ route('login') }}" class="w-full btn-premium bg-slate-900 text-white text-lg py-6 shadow-2xl">
-                                Masuk untuk Daftar
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
-                            </a>
-                        @endauth
-                    </div>
-
-                    <!-- Quick Info Grid -->
-                    <div class="mt-14 space-y-8 pt-10 border-t border-slate-100/60">
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Deadline Daftar</h5>
-                                <p class="text-sm font-black text-slate-900">{{ \Carbon\Carbon::parse($event->detail->registration_deadline)->translatedFormat('d F Y') }}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Kapasitas Maks</h5>
-                                <p class="text-sm font-black text-slate-900">{{ $event->detail->quota }} Peserta</p>
-                            </div>
+                                <a href="{{ route('login') }}" class="w-full btn-premium bg-slate-900 text-white text-lg py-6 shadow-2xl">
+                                    Masuk untuk Daftar
+                                    <svg class="w-6 h-6 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                                </a>
+                            @endauth
                         </div>
 
-                        <div class="flex items-center group">
-                            <div class="w-12 h-12 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <!-- Quick Info Grid -->
+                        <div class="mt-14 space-y-8 pt-10 border-t border-slate-100">
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Batas Pendaftaran</h5>
+                                    <p class="text-sm font-black text-slate-900">{{ \Carbon\Carbon::parse($event->detail->registration_deadline)->translatedFormat('d F Y') }}</p>
+                                </div>
                             </div>
-                            <div>
-                                <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Penyelenggara</h5>
-                                <p class="text-sm font-black text-slate-900 underline decoration-slate-200 decoration-2 underline-offset-2">{{ $event->organizer->name }}</p>
+                            
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Kapasitas Peserta</h5>
+                                    <p class="text-sm font-black text-slate-900">{{ $event->detail->quota }} Orang</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center group">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mr-5 flex-shrink-0 group-hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1.5">Penyelenggara</h5>
+                                    <p class="text-sm font-black text-slate-900 truncate max-w-[150px]">{{ $event->organizer->name }}</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Shared Component -->
-                <div class="bg-white/50 backdrop-blur-sm rounded-[2.5rem] p-10 border border-slate-100 flex flex-col items-center text-center">
-                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-8">Sebarkan Informasi</h5>
-                    <div class="flex gap-4">
-                        <button class="w-14 h-14 rounded-2xl bg-white shadow-premium flex items-center justify-center text-slate-900 hover:bg-primary-600 hover:text-white transition-all transform hover:rotate-6"><i class="fab fa-facebook-f text-lg"></i></button>
-                        <button class="w-14 h-14 rounded-2xl bg-white shadow-premium flex items-center justify-center text-slate-900 hover:bg-primary-600 hover:text-white transition-all transform hover:-rotate-6"><i class="fab fa-twitter text-lg"></i></button>
-                        <button class="w-14 h-14 rounded-2xl bg-white shadow-premium flex items-center justify-center text-slate-900 hover:bg-primary-600 hover:text-white transition-all transform hover:rotate-6"><i class="fab fa-whatsapp text-lg"></i></button>
-                        <button class="w-14 h-14 rounded-2xl bg-white shadow-premium flex items-center justify-center text-slate-900 hover:bg-primary-600 hover:text-white transition-all transform hover:-rotate-6"><i class="far fa-copy text-lg"></i></button>
+                    <!-- Share Component -->
+                    <div class="bg-slate-50 rounded-[2.5rem] p-8 border border-slate-100 flex flex-col items-center text-center">
+                        <h5 class="text-[9px] font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Sebarkan Informasi</h5>
+                        <div class="flex gap-3">
+                            <button class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-500 hover:bg-slate-900 hover:text-white transition-all transform hover:scale-110"><i class="fab fa-facebook-f"></i></button>
+                            <button class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-500 hover:bg-slate-900 hover:text-white transition-all transform hover:scale-110"><i class="fab fa-twitter"></i></button>
+                            <button class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-500 hover:bg-slate-900 hover:text-white transition-all transform hover:scale-110"><i class="fab fa-whatsapp text-lg text-emerald-500 hover:text-white"></i></button>
+                            <button class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-500 hover:bg-slate-900 hover:text-white transition-all transform hover:scale-110"><i class="far fa-copy"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>

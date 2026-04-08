@@ -1,127 +1,115 @@
-<x-app-layout>
+<x-dashboard-layout>
     <x-slot name="header">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-                <h2 class="text-3xl font-black text-slate-900 tracking-tight leading-tight">
-                    {{ __('Dashboard') }}
-                </h2>
-                <p class="text-slate-500 font-medium mt-1">Selamat datang kembali, <span class="text-primary-600 font-bold">{{ Auth::user()->name }}</span>!</p>
-            </div>
-            <div class="flex items-center space-x-3">
-                <a href="/events" class="btn-premium bg-white text-slate-700 border border-slate-200 text-sm py-2.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    Cari Event
-                </a>
-            </div>
+        <div>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight leading-none">Pusat <span class="text-indigo-600">Informasi</span></h1>
+            <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mt-2">Pemantauan aktivitas strategis dan metrik operasional univiersitas</p>
         </div>
     </x-slot>
 
-    <div class="space-y-10 animate-fade-in-up">
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div class="glass rounded-[2rem] p-8 shadow-premium border-white/40">
-                <div class="w-12 h-12 bg-primary-100 rounded-2xl flex items-center justify-center text-primary-700 mb-6 shadow-sm">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+    <div class="space-y-12 animate-fade-in-up">
+        <!-- Dashboard Stats Cluster -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card-premium p-8 group border-none shadow-indigo-900/5 hover:shadow-indigo-500/10 transition-all duration-500">
+                <div class="w-14 h-14 bg-indigo-600 rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-indigo-600/30 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 mb-8">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                 </div>
-                <div class="text-3xl font-black text-slate-900 mb-1 tracking-tight">12</div>
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Event Terdaftar</div>
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-2 leading-none">Kegiatan Aktif</p>
+                <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">{{ $totalEvents }}</h3>
             </div>
 
-            <div class="glass rounded-[2rem] p-8 shadow-premium border-white/40">
-                <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 mb-6 shadow-sm">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="card-premium p-8 group border-none shadow-emerald-900/5 hover:shadow-emerald-500/10 transition-all duration-500">
+                <div class="w-14 h-14 bg-emerald-500 rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-emerald-500/30 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 mb-8">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                 </div>
-                <div class="text-3xl font-black text-slate-900 mb-1 tracking-tight">8</div>
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sertifikat Terbit</div>
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-2 leading-none">Pendaftaran</p>
+                <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">{{ $totalRegistrations }}</h3>
             </div>
 
-            <div class="glass rounded-[2rem] p-8 shadow-premium border-white/40">
-                <div class="w-12 h-12 bg-accent-100 rounded-2xl flex items-center justify-center text-accent-700 mb-6 shadow-sm">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="card-premium p-8 group border-none shadow-amber-900/5 hover:shadow-amber-500/10 transition-all duration-500">
+                <div class="w-14 h-14 bg-amber-500 rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-amber-500/30 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 mb-8">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
-                <div class="text-3xl font-black text-slate-900 mb-1 tracking-tight">2</div>
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Event Mendatang</div>
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-2 leading-none">Kesehatan Sistem</p>
+                <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">100<span class="text-lg">%</span></h3>
             </div>
 
-            <div class="glass rounded-[2rem] p-8 shadow-premium border-white/40">
-                <div class="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-slate-900/20">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <div class="card-premium p-8 group border-none shadow-rose-900/5 hover:shadow-rose-500/10 transition-all duration-500">
+                <div class="w-14 h-14 bg-rose-500 rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-rose-500/30 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 mb-8">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
-                <div class="text-3xl font-black text-slate-900 mb-1 tracking-tight">45</div>
-                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Poin Aktivitas</div>
+                <p class="text-[0.65rem] font-black text-slate-400 uppercase tracking-[0.3em] mb-2 leading-none">Waktu Server</p>
+                <h3 class="text-4xl font-black text-slate-900 tracking-tighter leading-none">{{ now()->format('H:i') }}</h3>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            <!-- Recent Activity -->
-            <div class="lg:col-span-2">
-                <div class="flex items-center justify-between mb-8">
-                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Event Terbaru Anda</h3>
-                    <a href="/my-events" class="text-sm font-bold text-primary-600 hover:underline transition-all underline-offset-4 decoration-2 decoration-primary-600/30">Lihat Semua</a>
-                </div>
-                
-                <div class="space-y-6">
-                    <!-- Placeholder Rows -->
-                    <div class="group bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 flex items-center gap-6 transform hover:-translate-x-1">
-                        <div class="w-16 h-16 rounded-2xl bg-slate-100 flex-shrink-0 group-hover:scale-105 transition-transform"></div>
-                        <div class="flex-1">
-                            <h4 class="font-black text-slate-900 text-lg mb-1 leading-tight group-hover:text-primary-600 transition-colors line-clamp-1">Seminar Kewirausahaan Digital 2026</h4>
-                            <div class="flex items-center text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                <span class="text-emerald-600 mr-3">Terkonfirmasi</span>
-                                <span>&bull; 24 April 2026</span>
+        <!-- System Tools & Feed -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Operator Tools -->
+            <div class="lg:col-span-4 space-y-8">
+                <h4 class="text-2xl font-black text-slate-800 tracking-tight leading-none mb-4">Alat Operasional</h4>
+                <div class="space-y-4">
+                    <a href="{{ route('events.index') }}" class="card-premium p-6 bg-white border-none shadow-indigo-900/5 hover:translate-x-2 transition-all duration-500 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                             </div>
+                            <span class="font-black text-slate-700 text-xs uppercase tracking-widest leading-none group-hover:text-indigo-600 transition-colors">Analisis Data</span>
                         </div>
-                        <div class="h-10 w-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-primary-50 group-hover:text-primary-600 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
-                        </div>
-                    </div>
+                        <svg class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
 
-                    <div class="group bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 flex items-center gap-6 transform hover:-translate-x-1">
-                        <div class="w-16 h-16 rounded-2xl bg-slate-100 flex-shrink-0 group-hover:scale-105 transition-transform"></div>
-                        <div class="flex-1">
-                            <h4 class="font-black text-slate-900 text-lg mb-1 leading-tight group-hover:text-primary-600 transition-colors line-clamp-1">Workshop UI/UX Design Intermediate</h4>
-                            <div class="flex items-center text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                <span class="text-accent-500 mr-3">Menunggu Pembayaran</span>
-                                <span>&bull; 15 Mei 2026</span>
+                    <a href="{{ route('events.index') }}" class="card-premium p-6 bg-white border-none shadow-indigo-900/5 hover:translate-x-2 transition-all duration-500 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
                             </div>
+                            <span class="font-black text-slate-700 text-xs uppercase tracking-widest leading-none group-hover:text-indigo-600 transition-colors">Monitor Kehadiran</span>
                         </div>
-                        <div class="h-10 w-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-primary-50 group-hover:text-primary-600 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
-                        </div>
-                    </div>
+                        <svg class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
                 </div>
             </div>
 
-            <!-- Quick Actions / Sidebar -->
-            <div class="space-y-10">
-                <div class="glass rounded-[2rem] p-10 shadow-premium border-white/40">
-                    <h3 class="font-black text-slate-900 text-xl mb-8 tracking-tight">Tautan Cepat</h3>
-                    <div class="grid grid-cols-1 gap-4">
-                        <button class="w-full flex items-center p-4 rounded-[1.5rem] bg-white border border-slate-100 font-bold text-slate-700 hover:bg-primary-50 hover:text-primary-700 hover:border-primary-100 transition-all shadow-sm group">
-                            <div class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center text-primary-600 mr-4 group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                            </div>
-                            Update Profil
-                        </button>
-                        <button class="w-full flex items-center p-4 rounded-[1.5rem] bg-white border border-slate-100 font-bold text-slate-700 hover:bg-accent-50 hover:text-accent-700 hover:border-accent-100 transition-all shadow-sm group">
-                            <div class="w-10 h-10 bg-accent-100 rounded-xl flex items-center justify-center text-accent-600 mr-4 group-hover:scale-110 transition-transform">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            </div>
-                            Unduh Sertifikat
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Announcement / Info -->
-                <div class="bg-gradient-to-br from-primary-700 to-indigo-900 rounded-[2.5rem] p-10 text-white shadow-glass relative overflow-hidden group">
-                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-[40px] group-hover:scale-150 transition-all duration-1000"></div>
-                    <div class="relative z-10">
-                        <h4 class="font-black text-xl mb-4 leading-tight">Butuh Bantuan?</h4>
-                        <p class="text-primary-100 text-sm font-medium leading-relaxed opacity-80 mb-8">Pelajari cara pendaftaran event dan manajemen profil Anda di panduan bantuan.</p>
-                        <button class="bg-white text-primary-700 px-6 py-3 rounded-2xl font-black text-sm shadow-xl hover:bg-primary-50 transition-colors">Buka Panduan</button>
+            <!-- Activity Feed -->
+            <div class="lg:col-span-8 space-y-8">
+                <h4 class="text-2xl font-black text-slate-800 tracking-tight leading-none mb-4">Riwayat Aktivitas Strategis</h4>
+                <div class="card-premium border-none shadow-indigo-900/5 p-2 bg-slate-50/50">
+                    <div class="bg-white rounded-[1.95rem] overflow-hidden">
+                        <table class="w-full text-sm text-left text-slate-600">
+                            <thead class="text-[0.65rem] text-slate-400 uppercase tracking-[0.25em] font-black border-b border-slate-50">
+                                <tr>
+                                    <th class="px-8 py-6">Inisiatif Terakhir</th>
+                                    <th class="px-8 py-6">Kategori</th>
+                                    <th class="px-8 py-6 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50">
+                                @forelse($recentEvents as $event)
+                                    <tr class="group hover:bg-slate-50/30 transition-all duration-500">
+                                        <td class="px-8 py-7">
+                                            <p class="font-black text-slate-900 group-hover:text-indigo-600 transition-colors leading-none mb-1">{{ Str::limit($event->title, 40) }}</p>
+                                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{{ $event->organizer->name }}</p>
+                                        </td>
+                                        <td class="px-8 py-7">
+                                            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-[8px] font-black uppercase tracking-widest rounded-lg border border-slate-200">{{ $event->category }}</span>
+                                        </td>
+                                        <td class="px-8 py-7 text-center">
+                                            <span class="text-[9px] font-black uppercase tracking-widest text-indigo-600 flex items-center justify-center leading-none">
+                                                <span class="w-1 h-1 rounded-full bg-indigo-500 mr-2"></span>
+                                                {{ $event->status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="3" class="px-8 py-12 text-center text-slate-400 font-bold uppercase tracking-widest text-xs italic">Data inisiatif kosong</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-dashboard-layout>

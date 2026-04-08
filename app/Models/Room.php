@@ -14,6 +14,7 @@ class Room extends Model
         'code',
         'building',
         'floor',
+        'location',
         'capacity',
         'facilities',
         'is_active',

@@ -6,90 +6,138 @@ use Illuminate\Database\Seeder;
 use App\Models\Event;
 use App\Models\EventDetail;
 use App\Models\EventTarget;
+use App\Models\EventRegistration;
+use App\Models\EventAttendance;
 use App\Models\User;
+use App\Models\Room;
+use App\Models\AuditLog;
 use App\Models\ProgramStudi;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class EventSeeder extends Seeder
 {
     public function run(): void
     {
         $dosen = User::role('dosen')->first();
-        $ti = ProgramStudi::where('code', 'TI')->first();
+        $admin = User::role('super-admin')->first();
+        $rooms = Room::all();
+        $peserta = User::role('peserta')->get();
 
-        // Scenario A: Event Khusus TI Semester 8
-        $eventA = Event::create([
-            'organizer_id' => $dosen->id,
-            'title' => 'Workshop Skripsi Jitu Teknik Informatika',
-            'slug' => Str::slug('Workshop Skripsi Jitu Teknik Informatika'),
-            'description' => 'Persiapan akhir bagi mahasiswa TI semester 8 untuk menyelesaikan skripsi tepat waktu.',
-            'category' => 'Workshop',
-            'level' => 'Internal',
-            'status' => 'PUBLISHED',
-        ]);
+        if (!$dosen || $rooms->isEmpty()) {
+            return;
+        }
 
-        EventDetail::create([
-            'event_id' => $eventA->id,
-            'start_date' => now()->addDays(7),
-            'end_date' => now()->addDays(7)->addHours(4),
-            'location' => 'Laboratorium Komputer Ruang 402',
-            'speakers' => ['Prof. Dr. Andi Budiman', 'Ir. Budi Santoso, M.Kom'],
-            'cost' => 0,
-            'quota' => 50,
-            'registration_deadline' => now()->addDays(5),
-        ]);
+        $eventData = [
+            [
+                'title' => 'Workshop UI/UX Design with Figma',
+                'category' => 'Workshop',
+                'status' => 'PUBLISHED',
+                'start' => Carbon::now()->addDays(5),
+                'participants' => 15
+            ],
+            [
+                'title' => 'Seminar Nasional Kecerdasan Buatan',
+                'category' => 'Seminar',
+                'status' => 'PUBLISHED',
+                'start' => Carbon::now()->addDays(10),
+                'participants' => 25
+            ],
+            [
+                'title' => 'Competition: UVERS Code Challenge 2026',
+                'category' => 'Competition',
+                'status' => 'SUBMITTED',
+                'start' => Carbon::now()->addDays(20),
+                'participants' => 0
+            ],
+            [
+                'title' => 'Talkshow: Masa Depan Blockchain',
+                'category' => 'Talkshow',
+                'status' => 'COMPLETED',
+                'start' => Carbon::now()->subDays(5),
+                'participants' => 20
+            ],
+            [
+                'title' => 'Workshop Laravel Enterprise',
+                'category' => 'Workshop',
+                'status' => 'DRAFT',
+                'start' => Carbon::now()->addDays(30),
+                'participants' => 0
+            ],
+        ];
 
-        EventTarget::create([
-            'event_id' => $eventA->id,
-            'targetable_type' => 'App\Models\ProgramStudi',
-            'targetable_id' => $ti->id,
-            'extra' => ['semester' => [8], 'angkatan' => ['2020']]
-        ]);
-
-        // General Event
-        $eventB = Event::create([
-            'organizer_id' => $dosen->id,
-            'title' => 'Universal Career Expo 2026',
-            'slug' => Str::slug('Universal Career Expo 2026'),
-            'description' => 'Kegiatan bursa kerja tahunan Universitas Universal yang menghadirkan 30+ perusahaan nasional.',
-            'category' => 'Expo',
-            'level' => 'Internal',
-            'status' => 'PUBLISHED',
-        ]);
-
-        EventDetail::create([
-            'event_id' => $eventB->id,
-            'start_date' => now()->addDays(14),
-            'end_date' => now()->addDays(15),
-            'location' => 'Main Hall & Atrium Kampus A',
-            'speakers' => ['HRD Google Indonesia', 'HRD Tokopedia'],
-            'cost' => 20000,
-            'quota' => 500,
-            'registration_deadline' => now()->addDays(12),
-        ]);
-
-        // Seed 20 more random events
-        for ($i = 3; $i <= 30; $i++) {
-            $e = Event::create([
+        foreach ($eventData as $data) {
+            $room = $rooms->random();
+            
+            $event = Event::create([
                 'organizer_id' => $dosen->id,
-                'title' => 'Event Ke-' . $i . ' Universitas Universal',
-                'slug' => Str::slug('Event Ke-' . $i . ' Universitas Universal'),
-                'description' => 'Deskripsi untuk event ke-' . $i,
-                'category' => collect(['Seminar', 'Workshop', 'Competition', 'Festival'])->random(),
-                'level' => collect(['Internal', 'Regional', 'National'])->random(),
-                'status' => collect(['DRAFT', 'PUBLISHED', 'COMPLETED'])->random(),
+                'title' => $data['title'],
+                'slug' => Str::slug($data['title']) . '-' . rand(1000, 9999),
+                'description' => "Ini adalah deskripsi untuk {$data['title']}. Kegiatan ini bertujuan untuk meningkatkan kompetensi mahasiswa dalam bidang {$data['category']} dan memberikan wawasan praktis dari para ahli di industri.",
+                'category' => $data['category'],
+                'level' => 'Internal',
+                'status' => $data['status'],
+                'thumbnail' => null,
             ]);
 
             EventDetail::create([
-                'event_id' => $e->id,
-                'start_date' => now()->addDays(rand(-30, 30)),
-                'end_date' => now()->addDays(rand(-30, 30))->addHours(2),
-                'location' => 'Ruang Teater ' . rand(1, 10),
-                'speakers' => ['Pembicara A', 'Pembicara B'],
-                'cost' => rand(0, 1) ? 0 : 50000,
-                'quota' => rand(50, 200),
-                'registration_deadline' => now()->addDays(rand(-35, 25)),
+                'event_id' => $event->id,
+                'start_date' => $data['start'],
+                'end_date' => (clone $data['start'])->addHours(4),
+                'room_id' => $room->id,
+                'location' => $room->location,
+                'cost' => $data['category'] === 'Workshop' ? 50000 : 0,
+                'quota' => $room->capacity,
+                'registration_deadline' => (clone $data['start'])->subDays(2),
             ]);
+
+            // Add some targets for TI
+            $prodiTI = ProgramStudi::where('code', 'TI')->first();
+            if ($prodiTI) {
+                EventTarget::create([
+                    'event_id' => $event->id,
+                    'targetable_type' => ProgramStudi::class,
+                    'targetable_id' => $prodiTI->id,
+                ]);
+            }
+
+            // Add Audit Log
+            AuditLog::create([
+                'user_id' => $admin->id ?? $dosen->id,
+                'event_id' => $event->id,
+                'action' => 'CREATE_EVENT',
+                'notes' => "Event '{$event->title}' berhasil dibuat via seeder.",
+                'ip_address' => '127.0.0.1'
+            ]);
+
+            // Seed participants and attendance if needed
+            if ($data['participants'] > 0) {
+                $this->seedParticipants($event, $peserta->shuffle()->take($data['participants']), $data['status'], $admin ?? $dosen);
+            }
+        }
+    }
+
+    private function seedParticipants($event, $users, $status, $verifier)
+    {
+        foreach ($users as $user) {
+            $reg = EventRegistration::create([
+                'event_id' => $event->id,
+                'user_id' => $user->id,
+                'registration_number' => 'REG/' . date('Y') . '/' . Str::slug($event->category) . '/' . rand(1000, 9999),
+                'status' => 'CONFIRMED',
+                'registered_at' => Carbon::now()->subDays(7),
+            ]);
+
+            // If completed, add attendance
+            if ($status === 'COMPLETED') {
+                EventAttendance::create([
+                    'event_id' => $event->id,
+                    'user_id' => $user->id,
+                    'check_in_at' => $event->detail->start_date->addMinutes(rand(5, 30)),
+                    'verified_by' => $verifier->id,
+                    'verification_method' => 'Seeder'
+                ]);
+            }
         }
     }
 }

@@ -7,6 +7,7 @@ use App\Models\EventDetail;
 use App\Models\EventTarget;
 use App\Models\Fakultas;
 use App\Models\ProgramStudi;
+use App\Models\Room;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
@@ -51,8 +52,9 @@ class EventController extends Controller
         $prodi = ProgramStudi::all();
         $categories = ['Seminar', 'Workshop', 'Competition', 'Talkshow', 'Concert', 'Other'];
         $levels = ['Internal', 'Regional', 'National', 'International'];
+        $rooms = Room::all();
 
-        return view('events.create', compact('fakultas', 'prodi', 'categories', 'levels'));
+        return view('events.create', compact('fakultas', 'prodi', 'categories', 'levels', 'rooms'));
     }
 
     /**
@@ -69,7 +71,8 @@ class EventController extends Controller
             'level' => 'required|string',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after:start_date',
-            'location' => 'required|string',
+            'room_id' => 'required|exists:rooms,id',
+            'location' => 'nullable|string',
             'cost' => 'required|numeric|min:0',
             'quota' => 'required|integer|min:0',
             'registration_deadline' => 'required|date|before:start_date',
@@ -99,7 +102,8 @@ class EventController extends Controller
                 'event_id' => $event->id,
                 'start_date' => $validated['start_date'],
                 'end_date' => $validated['end_date'],
-                'location' => $validated['location'],
+                'room_id' => $validated['room_id'],
+                'location' => $validated['location'] ?? 'Universitas Universal',
                 'cost' => $validated['cost'],
                 'quota' => $validated['quota'],
                 'registration_deadline' => $validated['registration_deadline'],
@@ -131,8 +135,9 @@ class EventController extends Controller
         $prodi = ProgramStudi::all();
         $categories = ['Seminar', 'Workshop', 'Competition', 'Talkshow', 'Concert', 'Other'];
         $levels = ['Internal', 'Regional', 'National', 'International'];
+        $rooms = Room::all();
 
-        return view('events.edit', compact('event', 'fakultas', 'prodi', 'categories', 'levels'));
+        return view('events.edit', compact('event', 'fakultas', 'prodi', 'categories', 'levels', 'rooms'));
     }
 
     /**
@@ -149,7 +154,8 @@ class EventController extends Controller
             'level' => 'required|string',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after:start_date',
-            'location' => 'required|string',
+            'room_id' => 'required|exists:rooms,id',
+            'location' => 'nullable|string',
             'cost' => 'required|numeric|min:0',
             'quota' => 'required|integer|min:0',
             'registration_deadline' => 'required|date|before:start_date',
@@ -178,7 +184,8 @@ class EventController extends Controller
             $event->detail->update([
                 'start_date' => $validated['start_date'],
                 'end_date' => $validated['end_date'],
-                'location' => $validated['location'],
+                'room_id' => $validated['room_id'],
+                'location' => $validated['location'] ?? 'Universitas Universal',
                 'cost' => $validated['cost'],
                 'quota' => $validated['quota'],
                 'registration_deadline' => $validated['registration_deadline'],

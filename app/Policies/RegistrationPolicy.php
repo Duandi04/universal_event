@@ -14,18 +14,9 @@ class RegistrationPolicy
      */
     public function register(User $user, Event $event): bool
     {
-        if ($event->status !== 'PUBLISHED') {
-            return false;
-        }
-
-        if ($event->detail && $event->detail->registration_deadline) {
-            if (Carbon::now()->isAfter($event->detail->registration_deadline)) {
-                return false;
-            }
-        }
-
-        // Additional eligibility logic goes into the EligibilityCheckerService
-        return true;
+        // Allow all authenticated users with 'peserta' role to attempt registration.
+        // Eligibility and Event status will be checked in the controller for better messaging.
+        return $user->hasRole('peserta');
     }
 
     /**

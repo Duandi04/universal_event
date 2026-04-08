@@ -33,11 +33,14 @@ class CertificateController extends Controller
                 'name' => 'Template ' . $event->title,
                 'background_path' => '',
                 'layout_config' => [
-                    'name_x' => 148, 'name_y' => 100, 'name_size' => 36, 'name_color' => '#000000',
-                    'number_x' => 20, 'number_y' => 20, 'number_size' => 12, 'number_color' => '#666666',
-                    'date_text' => 'Batam, [DATE]', 'date_x' => 148, 'date_y' => 150, 'date_size' => 14, 'date_color' => '#000000',
-                    'info_text' => 'Diberikan Atas Kehadirannya Sebagai Peserta', 'info_x' => 148, 'info_y' => 135, 'info_size' => 16, 'info_color' => '#333333',
-                    'qr_x' => 20, 'qr_y' => 20
+                    'title_x' => 50, 'title_y' => 20, 'title_size' => 24, 'title_color' => '#1e293b',
+                    'name_x' => 50, 'name_y' => 45, 'name_size' => 48, 'name_color' => '#4f46e5',
+                    'prodi_x' => 50, 'prodi_y' => 55, 'prodi_size' => 18, 'prodi_color' => '#64748b',
+                    'info_text' => 'Diberikan Atas Kehadirannya Sebagai Peserta', 'info_x' => 50, 'info_y' => 65, 'info_size' => 14, 'info_color' => '#94a3b8',
+                    'date_text' => 'Batam, [DATE]', 'date_x' => 75, 'date_y' => 80, 'date_size' => 14, 'date_color' => '#1e293b',
+                    'number_x' => 10, 'number_y' => 10, 'number_size' => 10, 'number_color' => '#94a3b8',
+                    'signatory_name' => '', 'signatory_title' => '', 'signatory_x' => 75, 'signatory_y' => 88, 'signatory_size' => 14, 'signatory_color' => '#1e293b',
+                    'qr_x' => 10, 'qr_y' => 90
                 ]
             ]
         );
@@ -54,6 +57,13 @@ class CertificateController extends Controller
 
         $template = CertificateTemplate::where('event_id', $event->id)->firstOrFail();
 
+        // Handle JSON string if sent from fetch/axios
+        if (is_string($request->layout_config)) {
+            $request->merge([
+                'layout_config' => json_decode($request->layout_config, true)
+            ]);
+        }
+
         $validated = $request->validate([
             'background' => 'nullable|image|max:5120',
             'layout_config' => 'required|array',
@@ -69,7 +79,10 @@ class CertificateController extends Controller
         $template->layout_config = $validated['layout_config'];
         $template->save();
 
-        return back()->with('success', 'Desain sertifikat berhasil diperbarui.');
+        return response()->json([
+            'message' => 'Desain sertifikat berhasil diperbarui.',
+            'template' => $template
+        ]);
     }
 
     /**

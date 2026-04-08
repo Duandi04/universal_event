@@ -24,13 +24,35 @@ class RegistrationController extends Controller
 
         $user = auth()->user();
 
-        // 1. Eligibility Check
-        $check = $this->eligibilityService->check($user, $event);
-        if (!$check['eligible']) {
-            return back()->with('error', $check['message']);
+        // 1. Status Check
+        if ($event->status !== 'PUBLISHED') {
+            return back()->with('error', 'Pendaftaran gagal: Status kegiatan saat ini tidak aktif (Draf/Selesai).');
         }
 
-        // 2. Quota Check
+        // 2. Deadline Check
+        if ($event->detail && $event->detail->registration_deadline) {
+            if (now()->isAfter($event->detail->registration_deadline)) {
+                return back()->with('error', 'Pendaftaran gagal: Batas waktu pendaftaran telah berakhir.');
+            }
+        }
+
+        // 3. Duplicate Registration Check
+        $exists = EventRegistration::where('event_id', $event->id)
+            ->where('user_id', $user->id)
+            ->whereIn('status', ['PENDING', 'CONFIRMED'])
+            ->exists();
+            
+        if ($exists) {
+            return back()->with('error', 'Anda sudah terdaftar dalam kegiatan ini.');
+        }
+
+        // 4. Eligibility Check
+        $check = $this->eligibilityService->check($user, $event);
+        if (!$check['eligible']) {
+            return back()->with('error', 'Gagal: ' . $check['message']);
+        }
+
+        // 5. Quota Check
         $currentRegistrations = EventRegistration::where('event_id', $event->id)
             ->whereIn('status', ['PENDING', 'CONFIRMED'])
             ->count();
@@ -39,7 +61,7 @@ class RegistrationController extends Controller
             return back()->with('error', 'Mohon maaf, kuota peserta sudah penuh.');
         }
 
-        // 3. Conflict Check (Overlap)
+        // 6. Conflict Check (Overlap)
         if ($event->detail) {
             $conflict = EventRegistration::where('user_id', $user->id)
                 ->whereIn('status', ['PENDING', 'CONFIRMED'])
@@ -55,9 +77,7 @@ class RegistrationController extends Controller
                 })->first();
 
             if ($conflict) {
-                // We'll proceed but give a warning if the user confirms? 
-                // Or just show a warning message in the session for the next view.
-                session()->flash('warning', 'Hati-hati: Anda sudah terdaftar di event "' . $conflict->event->title . '" yang diadakan pada waktu yang bersamaan.');
+                session()->flash('warning', 'Peringatan: Anda memiliki kegiatan lain yang bersamaan ("' . $conflict->event->title . '").');
             }
         }
 

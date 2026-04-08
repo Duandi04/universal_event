@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="antialiased">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,69 +7,44 @@
 
         <title>{{ config('app.name', 'SI-MEP') }} | Authentication</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-        <!-- Bootstrap 5 CSS -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- Bootstrap Icons -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <!-- Scripts / Styles -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        
+        <!-- AlpineJS -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
         <style>
-            body {
-                font-family: 'Inter', sans-serif;
-                background-color: #f8fafc;
-            }
-            .auth-card {
-                max-width: 400px;
-                width: 100%;
-                border: none;
-                box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-                border-radius: 1rem;
-            }
-            .brand-logo {
-                width: 60px;
-                height: 60px;
-                background-color: #0d6efd;
-                border-radius: 1rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin: 0 auto 1.5rem;
-                color: #fff;
-                font-size: 1.5rem;
-                font-weight: 800;
-                box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
-            }
+            [x-cloak] { display: none !important; }
         </style>
-
-        <!-- Scripts -->
-        @vite(['resources/js/app.js'])
     </head>
-    <body class="d-flex align-items-center min-vh-100 py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-5 d-flex flex-column align-items-center">
-                    <div class="text-center mb-4">
-                        <div class="brand-logo">U</div>
-                        <h3 class="fw-bold text-dark mb-1">SI-MEP UVERS</h3>
-                        <p class="text-secondary small text-uppercase fw-bold ls-widest">Sistem Informasi Event</p>
-                    </div>
+    <body class="bg-[#f8fafc] text-slate-900 min-vh-screen flex items-center justify-center p-6 relative overflow-hidden">
+        
+        <!-- Background Accents -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-violet-600/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-                    <div class="card auth-card p-4 p-md-5">
-                        {{ $slot }}
+        <div class="w-full max-w-md relative z-10 animate-fade-in-up">
+            <!-- Brand Identity -->
+            <div class="text-center mb-10">
+                <a href="/" class="inline-flex flex-col items-center group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-[1.5rem] flex items-center justify-center text-white shadow-2xl shadow-indigo-600/30 group-hover:scale-110 transition-transform duration-500 mb-6">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                     </div>
+                    <h1 class="text-3xl font-black tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">SI-MEP <span class="text-indigo-600">UVERS</span></h1>
+                    <span class="text-[0.65rem] font-black tracking-[0.4em] text-slate-400 uppercase mt-2">Sistem Informasi Event</span>
+                </a>
+            </div>
 
-                    <div class="text-center mt-4">
-                        <small class="text-secondary">&copy; {{ date('Y') }} Tim IT UVERS</small>
-                    </div>
-                </div>
+            <!-- Content Card -->
+            <div class="card-premium p-10 md:p-12">
+                {{ $slot }}
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-10">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">&copy; {{ date('Y') }} Tim IT UVERS &bull; UNIVERSITAS UNIVERSAL</p>
             </div>
         </div>
-
-        <!-- Bootstrap 5 JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
+
